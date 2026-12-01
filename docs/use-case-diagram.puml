@@ -1,0 +1,32 @@
+@startuml
+left to right direction
+title Diagram przypadków użycia - Sklep internetowy
+
+actor "Gość" as Gosc
+actor "Klient" as Klient
+actor "Administrator" as Admin
+actor "System Płatności" as SP
+
+rectangle Sklep {
+  usecase "Przeglądaj produkty" as UC1
+  usecase "Dodaj do koszyka" as UC2
+  usecase "Zarejestruj / zaloguj się" as UC3
+  usecase "Złóż zamówienie" as UC4
+  usecase "Zapłać online" as UC5
+  usecase "Śledź status zamówienia" as UC6
+  usecase "Zarządzaj produktami" as UC7
+  usecase "Zarządzaj zamówieniami" as UC8
+}
+
+Gosc --> UC1
+Gosc --> UC2
+Gosc --> UC3
+Klient --> UC1
+Klient --> UC2
+Klient --> UC4
+Klient --> UC6
+Admin --> UC7
+Admin --> UC8
+UC4 ..> UC5 : <<include>>
+UC5 --> SP
+@enduml
