@@ -19,6 +19,13 @@ Różni się tylko nowy status i treść e-maila. Zamiast pisać ten sam kod trz
 zapisujemy go raz w klasie `OrderStatusChange` (metoda `Execute()`).
 Klasy `PayOrder`, `ShipOrder` i `CancelOrder` podają tylko to, co jest u nich inne.
 
+## Dlaczego właśnie ten wzorzec
+
+Wzorzec stosujemy w obsłudze zamówień, czyli w operacjach opłacenia, wysłania i anulowania zamówienia.
+Wybraliśmy Template Method, bo każda zmiana statusu ma te same kroki w tej samej kolejności.
+Dzięki temu żadna operacja nie pominie sprawdzenia statusu ani wysłania e-maila,
+a nowy status (np. „Dostarczone”) dodajemy jedną małą klasą.
+
 ## Demo
 
 ```bash
