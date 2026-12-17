@@ -17,7 +17,17 @@ Za każdym razem robimy to samo:
 
 Różni się tylko nowy status i treść e-maila. Zamiast pisać ten sam kod trzy razy,
 zapisujemy go raz w klasie `OrderStatusChange` (metoda `Execute()`).
+Przed zmianą statusu `Execute()` wywołuje też opcjonalny krok `OnChange()`,
+z którego korzysta `CancelOrder`, żeby zlecić zwrot środków za opłacone zamówienie.
 Klasy `PayOrder`, `ShipOrder` i `CancelOrder` podają tylko to, co jest u nich inne.
+
+## Dlaczego właśnie ten wzorzec
+
+Wzorzec stosujemy w obsłudze zamówień, czyli w operacjach opłacenia, wysłania i anulowania zamówienia.
+Wybraliśmy Template Method, bo każda zmiana statusu ma te same kroki w tej samej kolejności.
+Dzięki temu żadna operacja nie pominie sprawdzenia statusu ani wysłania e-maila,
+a nową zmianę statusu (np. na „Dostarczone”) dodajemy jako jedną małą klasę
+i nową wartość w `OrderStatus`.
 
 ## Demo
 
